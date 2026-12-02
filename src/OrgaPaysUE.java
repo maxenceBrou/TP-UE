@@ -4,7 +4,7 @@ public class OrgaPaysUE {
 
     private Pays_UE[] pays = new Pays_UE[27];
 
-    private OrgaPaysUE() {
+    public OrgaPaysUE() {
         pays[0] = new Pays_UE("Allemagne", "Berlin", 83467117, 357569, 1958);
         pays[1] = new Pays_UE("Autriche", "Vienne", 9215956, 83887, 1995);
         pays[2] = new Pays_UE("Belgique", "Bruxelles", 11955308, 30667, 1958);
@@ -54,6 +54,7 @@ public class OrgaPaysUE {
         }
         return pays;
     }
+
 
     public Pays_UE[] getPays() {
         return pays;
@@ -142,8 +143,7 @@ public class OrgaPaysUE {
         return pays;
     }
 
-    @Override
-    public String toString() {
-        return
+    public void setPays(Pays_UE[] pays) {
+        this.pays = pays;
     }
 }

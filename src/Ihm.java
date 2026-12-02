@@ -4,7 +4,7 @@ public class Ihm {
 
 
     public static void main(String[] args) {
-        OrgaPaysUE gestion = new OrgaPaysUE();
+         OrgaPaysUE gestion = new OrgaPaysUE();
 
         System.out.println("Menu des Pays de L'Union-Européenne :");
         System.out.println("[1] Liste des Pays par ordre Alphabétique");
@@ -17,7 +17,7 @@ public class Ihm {
                 gestion.sortNom();
                 System.out.println("Pays \t\t Capitale \t\t Nombre d'habitant\t\t Superficie \t\t Année d'adhésion \t\t Densité");
                 for (int i = 0; i < 27; i++) {
-                    System.out.println();
+                    System.out.println(gestion.sortNom()[i]);
                 }
                 break;
             case 2:
