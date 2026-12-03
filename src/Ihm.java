@@ -13,6 +13,8 @@ public class Ihm {
         System.out.println("[4] Liste des Pays par ordre croissant de la superficie");
         System.out.println("[5] Liste des Pays par ordre croissant d'année d'adhésion");
         System.out.println("[6] Liste des Pays par ordre croissant en densité");
+        System.out.println("[7] Le Pays de L'Union Européenne le plus peuplé");
+        System.out.println("[8] Le Pays de L'Union Européenne avec la plus grande superficie");
         switch (In.readInteger()) {
             case 1:
                 gestion.sortNom();
@@ -68,6 +70,9 @@ public class Ihm {
 
                 }
                 break;
+            case 7:
+                gestion.sortNbrHabitant();
+                System.out.print("Le pays le plus peuplé est : " + gestion.pays[26].getNom() + " avec " + (gestion.pays[26].getNbrHabitant()) + " millions d'habitant");
 
         }
         System.out.println();
