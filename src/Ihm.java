@@ -18,6 +18,7 @@ public class Ihm {
                 System.out.println("Pays \t\t Capitale \t\t Nombre d'habitant\t\t Superficie \t\t Année d'adhésion \t\t Densité");
                 for (int i = 0; i < 27; i++) {
                     System.out.println();
+
                 }
                 break;
             case 2:

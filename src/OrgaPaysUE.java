@@ -34,7 +34,7 @@ public class OrgaPaysUE {
         pays[25] = new Pays_UE("Suède", "Stockholm", 10605529, 447424, 1995);
         pays[26] = new Pays_UE("Tchéquie", "Prague", 10915839, 78871, 2004);
     }
-    public Pays_UE[] buffer = new Pays_UE[1];
+    public Pays_UE[] buffer = new Pays_UE[2];
 
 
     public Pays_UE[] sortNom() {
