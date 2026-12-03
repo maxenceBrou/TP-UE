@@ -1,10 +1,11 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class OrgaPaysUE {
 
-    private Pays_UE[] pays = new Pays_UE[27];
+    public Pays_UE[] pays = new Pays_UE[27];
 
-    private OrgaPaysUE() {
+    public OrgaPaysUE() {
         pays[0] = new Pays_UE("Allemagne", "Berlin", 83467117, 357569, 1958);
         pays[1] = new Pays_UE("Autriche", "Vienne", 9215956, 83887, 1995);
         pays[2] = new Pays_UE("Belgique", "Bruxelles", 11955308, 30667, 1958);
@@ -40,8 +41,10 @@ public class OrgaPaysUE {
         boolean flag = true;
         System.out.println();
         for (int i = 0; i < pays.length; i++) {
-            for (int j = 0; j < pays[j].getNom().length() - 1 - i; j++) {
-                if (pays[j].getNom().compareTo(pays[j].getNom().substring(j)) < 0) {
+            for (int j = 0; j < pays[j].getNom().length() - i - 1; j++) {
+                String nom1 = pays[j].getNom();
+                String nom2 = pays[j].getNom();
+                if (nom1.compareTo(nom2) > 0) {
                     buffer[0] = pays[j];
                     pays[j] = pays[j + 1];
                     pays[j + 1] = buffer[0];
@@ -55,24 +58,22 @@ public class OrgaPaysUE {
         return pays;
     }
 
-    public Pays_UE[] getPays() {
-        return pays;
-    }
-
     public Pays_UE[] sortCapitale() {
         boolean flag = true;
         System.out.println();
         for (int i = 0; i < pays.length; i++) {
-            for (int j = 0; j < pays[j].getCapitale().length() - 1 - i; j++) {
-                if (pays[j].getCapitale().charAt(j) > pays[j + 1].getCapitale().charAt(j)) {
-                    pays[28] = pays[j];
+            for (int j = 0; j < pays[j].getCapitale().length() - i - 1; j++) {
+                String nom1 = pays[j].getCapitale();
+                String nom2 = pays[j].getCapitale();
+                if (nom1.compareTo(nom2) > 0) {
+                    buffer[0] = pays[j];
                     pays[j] = pays[j + 1];
-                    pays[j + 1] = pays[28];
+                    pays[j + 1] = buffer[0];
                     flag = false;
                 }
-                if (flag) {
-                    break;
-                }
+            }
+            if (flag) {
+                break;
             }
         }
         return pays;
@@ -80,12 +81,16 @@ public class OrgaPaysUE {
 
     public Pays_UE[] sortNbrHabitant() {
         boolean flag = true;
-        for (int i = 0; i < pays.length; i++) {
-            if (pays[i].getNbrHabitant() > pays[i + 1].getNbrHabitant()) {
-                pays[28] = pays[i];
-                pays[i] = pays[i + 1];
-                pays[i + 1] = pays[28];
-                flag = false;
+        for (int i = 0; i < pays.length - 1; i++) {
+            for (int j = 0; j < pays.length - i - 1; j++) {
+                double  nombre1 = pays[j].getNbrHabitant();
+                double nombre2 = pays[j + 1].getNbrHabitant();
+                if (nombre1 > nombre2) {
+                    buffer[0] = pays[j];
+                    pays[j] = pays[j + 1];
+                    pays[j + 1] = buffer[0];
+                    flag = false;
+                }
             }
             if (flag) {
                 break;
@@ -96,12 +101,16 @@ public class OrgaPaysUE {
 
     public Pays_UE[] sortSuperficie() {
         boolean flag = true;
-        for (int i = 0; i < pays.length; i++) {
-            if (pays[i].getSuperficie() > pays[i + 1].getSuperficie()) {
-                pays[28] = pays[i];
-                pays[i] = pays[i + 1];
-                pays[i + 1] = pays[28];
-                flag = false;
+        for (int i = 0; i < pays.length - 1; i++) {
+            for (int j = 0; j < pays.length - i - 1; j++) {
+                double  nombre1 = pays[j].getSuperficie();
+                double nombre2 = pays[j + 1].getSuperficie();
+                if (nombre1 > nombre2) {
+                    buffer[0] = pays[j];
+                    pays[j] = pays[j + 1];
+                    pays[j + 1] = buffer[0];
+                    flag = false;
+                }
             }
             if (flag) {
                 break;
@@ -112,12 +121,16 @@ public class OrgaPaysUE {
 
     public Pays_UE[] sortAnneeAdhesion() {
         boolean flag = true;
-        for (int i = 0; i < pays.length; i++) {
-            if (pays[i].getAnneeAdhesion() > pays[i + 1].getAnneeAdhesion()) {
-                pays[28] = pays[i];
-                pays[i] = pays[i + 1];
-                pays[i + 1] = pays[28];
-                flag = false;
+        for (int i = 0; i < pays.length - 1; i++) {
+            for (int j = 0; j < pays.length - i - 1; j++) {
+                int  nombre1 = pays[j].getAnneeAdhesion();
+                int nombre2 = pays[j + 1].getAnneeAdhesion();
+                if (nombre1 > nombre2) {
+                    buffer[0] = pays[j];
+                    pays[j] = pays[j + 1];
+                    pays[j + 1] = buffer[0];
+                    flag = false;
+                }
             }
             if (flag) {
                 break;
@@ -128,12 +141,16 @@ public class OrgaPaysUE {
 
     public Pays_UE[] sortDensite() {
         boolean flag = true;
-        for (int i = 0; i < pays.length; i++) {
-            if (pays[i].getDensite() > pays[i + 1].getDensite()) {
-                pays[28] = pays[i];
-                pays[i] = pays[i + 1];
-                pays[i + 1] = pays[28];
-                flag = false;
+        for (int i = 0; i < pays.length - 1; i++) {
+            for (int j = 0; j < pays.length - i - 1; j++) {
+                double  nombre1 = pays[j].getDensite();
+                double nombre2 = pays[j + 1].getDensite();
+                if (nombre1 > nombre2) {
+                    buffer[0] = pays[j];
+                    pays[j] = pays[j + 1];
+                    pays[j + 1] = buffer[0];
+                    flag = false;
+                }
             }
             if (flag) {
                 break;
@@ -142,8 +159,4 @@ public class OrgaPaysUE {
         return pays;
     }
 
-    @Override
-    public String toString() {
-        return
-    }
 }

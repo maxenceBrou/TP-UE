@@ -62,10 +62,14 @@ public class Pays_UE {
 
     @Override
     public String toString() {
-        return  getNom() +
-                " " + getCapitale() +
-                " " +  getSuperficie() +
-                " " + getNbrHabitant() +
-                " " + getAnneeAdhesion();
+        return """
+                %-15s %-15s %-17.2f %-17d %-10d %-12.2f""".formatted(
+                getNom(),
+                getCapitale(),
+                getNbrHabitant(),
+                getSuperficie(),
+                getAnneeAdhesion(),
+                getDensite()
+        );
     }
 }
