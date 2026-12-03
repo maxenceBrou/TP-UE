@@ -41,7 +41,7 @@ public class OrgaPaysUE {
         System.out.println();
         for (int i = 0; i < pays.length; i++) {
             for (int j = 0; j < pays[j].getNom().length() - 1 - i; j++) {
-                if (pays[j].getNom().compareTo(pays[j].getNom().substring(j)) < 0) {
+                if (pays[j].getNom().compareTo(pays[j].getNom()) < 0) {
                     buffer[0] = pays[j];
                     pays[j] = pays[j + 1];
                     pays[j + 1] = buffer[0];
