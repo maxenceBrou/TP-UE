@@ -63,7 +63,7 @@ public class Pays_UE {
     @Override
     public String toString() {
         return """
-                %-15s %-15s %-17.2f %-17d %-10d %-12.2f""".formatted(
+                %-12s %-15s %-20.2f %-20d %-15d %-12.2f""".formatted(
                 getNom(),
                 getCapitale(),
                 getNbrHabitant(),
