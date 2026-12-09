@@ -46,7 +46,7 @@ public class Ihm {
             case 4:
                 gestion.sortSuperficie();
                 System.out.println("Pays \t\t Capitale \t\t Nombre d'habitant\t Superficie \t\t Année d'adhésion \t Densité");
-                System.out.println("_".repeat(90));
+                System.out.println("_".repeat(100));
                 for (int i = 0; i < 27; i++) {
                     System.out.println(gestion.pays[i].toString());
 
@@ -73,6 +73,11 @@ public class Ihm {
             case 7:
                 gestion.sortNbrHabitant();
                 System.out.print("Le pays le plus peuplé est : " + gestion.pays[26].getNom() + " avec " + (gestion.pays[26].getNbrHabitant()) + " millions d'habitant");
+                break;
+            case 8:
+                gestion.sortSuperficie();
+                System.out.println("Le pays avec la plus grande superficie est: " + gestion.pays[26].getNom() + " avec " + gestion.pays[26].getSuperficie() + " km²");
+                break;
 
         }
         System.out.println();
