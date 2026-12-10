@@ -159,5 +159,24 @@ public class OrgaPaysUE {
         return pays;
     }
 
+    public int superficieTotal(){
+        int superficieTotal = 0;
+        for (int i = 0; i < pays.length - 1; i++) {
+            superficieTotal += pays[i].getSuperficie();
+        }
+        return superficieTotal;
+    }
+
+    public double habitantTotal(){
+        double habitant = 0;
+        for (int i = 0; i < pays.length - 1; i++) {
+            habitant += pays[i].getNbrHabitant();
+        }
+        return habitant;
+    }
+    public double densiteTotal(){
+        double densiteTotal =   (habitantTotal() *1000000) / superficieTotal();
+        return densiteTotal;
+    }
 
 }
